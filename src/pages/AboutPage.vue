@@ -15,8 +15,12 @@
           <a class="contact-item" href="https://github.com/shifaJiang/Audio-Conversion" target="_blank" rel="noopener noreferrer">
             <span class="contact-icon">✉</span><span><strong>产品反馈</strong>前往 GitHub 项目页提交反馈或问题。</span>
           </a>
-          <div class="contact-item"><span class="contact-icon">⌘</span><span><strong>隐私说明</strong>文件在浏览器本地处理，不会上传。</span></div>
-          <div class="contact-item"><span class="contact-icon">?</span><span><strong>使用帮助</strong>查看首页常见问题与支持格式说明。</span></div>
+          <RouterLink class="contact-item" to="/#privacy">
+            <span class="contact-icon">⌘</span><span><strong>隐私说明</strong>查看文件如何在本地处理。</span>
+          </RouterLink>
+          <RouterLink class="contact-item" to="/faq">
+            <span class="contact-icon">?</span><span><strong>使用帮助</strong>查看常见问题与支持格式说明。</span>
+          </RouterLink>
         </aside>
       </div>
     </div>

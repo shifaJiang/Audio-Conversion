@@ -21,7 +21,7 @@ defineProps<{ converterFormat?: string }>();
     <section class="section">
       <div class="section-heading"><h2>为你的音乐文件而设计</h2><p>将常用工具放在一起，让日常整理更轻松。</p></div>
       <div class="feature-grid">
-        <article class="feature-card"><span class="feature-icon">◈</span><h3>隐私优先</h3><p>音频在你的设备上处理，不会上传或保存在云端。</p></article>
+        <article id="privacy" class="feature-card"><span class="feature-icon">◈</span><h3>隐私优先</h3><p>音频在你的设备上处理，不会上传或保存在云端。</p></article>
         <article class="feature-card"><span class="feature-icon">↗</span><h3>批量队列</h3><p>最多同时管理 20 个文件，逐个查看状态并下载结果。</p></article>
         <article class="feature-card"><span class="feature-icon">◎</span><h3>无需安装</h3><p>使用现代桌面或移动浏览器即可开始，不需要安装桌面程序。</p></article>
       </div>

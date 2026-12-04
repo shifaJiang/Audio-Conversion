@@ -12,7 +12,9 @@
         </article>
         <aside class="about-card">
           <h3>联系与反馈</h3>
-          <div class="contact-item"><span class="contact-icon">✉</span><span><strong>产品反馈</strong>请通过项目维护者提供的渠道反馈问题。</span></div>
+          <a class="contact-item" href="https://github.com/shifaJiang/Audio-Conversion" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon">✉</span><span><strong>产品反馈</strong>前往 GitHub 项目页提交反馈或问题。</span>
+          </a>
           <div class="contact-item"><span class="contact-icon">⌘</span><span><strong>隐私说明</strong>文件在浏览器本地处理，不会上传。</span></div>
           <div class="contact-item"><span class="contact-icon">?</span><span><strong>使用帮助</strong>查看首页常见问题与支持格式说明。</span></div>
         </aside>

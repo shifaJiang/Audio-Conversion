@@ -35,7 +35,7 @@ function submit(event: Event) {
 </script>
 
 <template>
-  <main class="page-main">
+  <main v-scroll-reveal class="page-main">
     <div class="page-container">
       <div class="auth-card">
         <span class="eyebrow"><i class="eyebrow-dot"></i>声屿账号</span>

@@ -8,6 +8,7 @@ import AboutPage from "./pages/AboutPage.vue";
 import AuthPage from "./pages/AuthPage.vue";
 import HomePage from "./pages/HomePage.vue";
 import PricingPage from "./pages/PricingPage.vue";
+import { scrollReveal } from "./directives/scrollReveal";
 
 const router = createRouter({
   history: createWebHashHistory(),
@@ -33,4 +34,4 @@ const router = createRouter({
   },
 });
 
-createApp(App).use(router).use(ElementPlus).mount("#app");
+createApp(App).directive("scroll-reveal", scrollReveal).use(router).use(ElementPlus).mount("#app");

@@ -7,7 +7,7 @@ defineProps<{ converterFormat?: string }>();
 </script>
 
 <template>
-  <main>
+  <main v-scroll-reveal>
     <HeroSection :converter-format="converterFormat" />
     <AudioConverter />
     <section class="section section-soft">

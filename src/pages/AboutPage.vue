@@ -1,5 +1,5 @@
 <template>
-  <main class="page-main">
+  <main v-scroll-reveal class="page-main">
     <div class="page-container">
       <span class="eyebrow"><i class="eyebrow-dot"></i>关于声屿</span>
       <h1 class="page-title" style="margin-top: 17px">让音频整理更安心</h1>

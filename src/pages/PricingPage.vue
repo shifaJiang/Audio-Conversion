@@ -19,7 +19,7 @@ function choosePlan() {
 </script>
 
 <template>
-  <main class="page-main">
+  <main v-scroll-reveal class="page-main">
     <div class="page-container">
       <span class="eyebrow"><i class="eyebrow-dot"></i>简单透明</span>
       <h1 class="page-title" style="margin-top: 17px">选择适合你的方案</h1>

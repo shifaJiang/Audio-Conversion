@@ -1,0 +1,11 @@
+@import "../styles.css";
+
+.rename-options .el-radio {
+  height: auto;
+  margin-right: 0;
+  color: #596a78;
+  font-size: 12px;
+}
+.rename-options .el-radio__label { padding-left: 6px; font-size: inherit; }
+.rename-options .el-radio__input.is-checked .el-radio__inner { border-color: var(--mint-dark); background: var(--mint-dark); }
+.rename-options .el-radio__input.is-checked + .el-radio__label { color: #596a78; }

@@ -16,4 +16,4 @@ export interface AudioFileEntry {
 }
 
 export type RenameMode = "artist-title" | "title" | "title-artist" | "original";
-export type OutputFormat = "auto" | "wav";
+export type OutputFormat = "auto" | "wav" | "mp3" | "flac";

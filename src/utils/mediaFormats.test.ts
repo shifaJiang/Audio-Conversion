@@ -29,5 +29,15 @@ describe("media format helpers", () => {
       artist: "歌手",
       title: "歌曲",
     }, "title-artist")).toBe("歌曲 - 歌手.wav");
+    expect(getOutputName({
+      originalBaseName: "歌手 - 歌曲",
+      artist: "歌手",
+      title: "歌曲",
+    }, "title-artist", "mp3")).toBe("歌曲 - 歌手.mp3");
+    expect(getOutputName({
+      originalBaseName: "歌手 - 歌曲",
+      artist: "歌手",
+      title: "歌曲",
+    }, "original", "flac")).toBe("歌手 - 歌曲.flac");
   });
 });

@@ -1,4 +1,4 @@
-import type { AudioFileEntry, RenameMode } from "../types/audio";
+import type { AudioFileEntry, OutputFormat, RenameMode } from "../types/audio";
 import { safeFilename } from "./mediaFormats";
 
 export const MAX_FILES = 20;
@@ -38,12 +38,17 @@ export function createAudioEntry(file: File): AudioFileEntry {
   };
 }
 
-export function getOutputName(file: Pick<AudioFileEntry, "title" | "artist" | "originalBaseName">, mode: RenameMode): string {
+export function getOutputName(
+  file: Pick<AudioFileEntry, "title" | "artist" | "originalBaseName">,
+  mode: RenameMode,
+  format: OutputFormat = "auto",
+): string {
   let baseName = file.title;
   if (mode === "artist-title" && file.artist) baseName = `${file.artist} - ${file.title}`;
   if (mode === "title-artist" && file.artist) baseName = `${file.title} - ${file.artist}`;
   if (mode === "original") baseName = file.originalBaseName;
-  return safeFilename(`${baseName}.wav`);
+  const extension = format === "auto" ? "wav" : format;
+  return safeFilename(`${baseName}.${extension}`);
 }
 
 export function formatBytes(bytes: number): string {

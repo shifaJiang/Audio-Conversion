@@ -14,8 +14,8 @@ defineProps<{ converterFormat?: string }>();
       <div class="section-heading"><h2>三步完成音频转换</h2><p>简单直观的工作流程，不需要安装额外软件。</p></div>
       <div class="steps-grid">
         <article class="step-card"><span class="step-number">01</span><h3>添加文件</h3><p>从设备选择音频，或直接拖放到上传区域。支持一次添加多个文件。</p></article>
-        <article class="step-card"><span class="step-number">02</span><h3>选择命名</h3><p>选择你习惯的输出文件名排列方式，转换列表会即时显示处理状态。</p></article>
-        <article class="step-card"><span class="step-number">03</span><h3>转换并保存</h3><p>在本地浏览器完成解码并导出 WAV，可逐个下载已完成的文件。</p></article>
+        <article class="step-card"><span class="step-number">02</span><h3>选择格式和命名</h3><p>选择 WAV、MP3 或 FLAC 输出格式及文件名排列方式，转换列表会即时显示处理状态。</p></article>
+        <article class="step-card"><span class="step-number">03</span><h3>转换并保存</h3><p>在本地浏览器完成解码并导出 WAV、MP3 或 FLAC，可逐个下载已完成的文件。</p></article>
       </div>
     </section>
     <section class="section">

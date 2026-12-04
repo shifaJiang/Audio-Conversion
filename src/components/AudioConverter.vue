@@ -26,8 +26,21 @@ function stopPreview() {
 
 function updateOutputNames() {
   files.forEach((file) => {
-    file.outputName = getOutputName(file, renameMode.value);
+    file.outputName = getOutputName(file, renameMode.value, outputFormat.value);
   });
+}
+
+function updateOutputFormat() {
+  const hasCompletedFiles = files.some((file) => file.status === "ready");
+  stopPreview();
+  files.forEach((file) => {
+    if (file.status === "ready") {
+      file.blob = null;
+      file.status = "pending";
+    }
+    file.outputName = getOutputName(file, renameMode.value, outputFormat.value);
+  });
+  if (hasCompletedFiles) ElMessage.info("输出格式已更改，已完成文件需要重新转换。");
 }
 
 function addFiles(incoming: File[]) {
@@ -50,7 +63,7 @@ function addFiles(incoming: File[]) {
         ? protectedFormatError(protectedFormat)
         : "不支持此文件格式，请选择常见音频文件。";
     }
-    entry.outputName = getOutputName(entry, renameMode.value);
+    entry.outputName = getOutputName(entry, renameMode.value, outputFormat.value);
     return entry;
   });
   files.push(...additions);
@@ -72,6 +85,7 @@ function onDrop(event: DragEvent) {
 async function convertFile(id: string) {
   const file = files.find((entry) => entry.id === id);
   if (!file || file.status !== "pending") return;
+  const selectedFormat = outputFormat.value === "auto" ? "wav" : outputFormat.value;
   file.status = "working";
   try {
     const audioData = await file.file.arrayBuffer();
@@ -90,8 +104,14 @@ async function convertFile(id: string) {
       if (!decoded.length || decoded.numberOfChannels < 1 || !Number.isFinite(decoded.sampleRate)) {
         throw new Error("解码结果无有效音频帧，无法生成 WAV。");
       }
-      file.blob = audioBufferToWav(decoded);
-      if (file.blob.size <= 44) throw new Error("解码结果为空，未生成有效音频数据。");
+      const wav = audioBufferToWav(decoded);
+      file.blob = selectedFormat === "wav"
+        ? wav
+        : await (await import("../utils/audioEncoder")).encodeAudio(wav, selectedFormat);
+      file.outputName = getOutputName(file, renameMode.value, selectedFormat);
+      if (!file.blob.size || (selectedFormat === "wav" && file.blob.size <= 44)) {
+        throw new Error("编码结果为空，未生成有效音频数据。");
+      }
       file.status = "ready";
       file.error = "";
       ElMessage.success(`已完成：${file.outputName}`);
@@ -121,7 +141,7 @@ function downloadFile(file: AudioFileEntry) {
   const url = URL.createObjectURL(file.blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = file.outputName || safeFilename(`${file.title}.wav`);
+  link.download = file.outputName || safeFilename(`${file.title}.${outputFormat.value === "auto" ? "wav" : outputFormat.value}`);
   document.body.append(link);
   link.click();
   link.remove();
@@ -186,7 +206,7 @@ onBeforeUnmount(() => {
   <section class="section" id="converter">
     <div class="section-heading">
       <h2>把音频整理得更简单</h2>
-      <p>选择音频文件，确认文件名后开始转换。所有处理都在当前浏览器中完成。</p>
+      <p>选择音频文件、输出格式和文件名后开始转换。所有处理都在当前浏览器中完成。</p>
     </div>
     <div class="converter-wrap">
       <div class="converter-card">
@@ -212,16 +232,16 @@ onBeforeUnmount(() => {
           <span class="drop-hint">最多同时添加 {{ MAX_FILES }} 个文件 · 兼容 MP3、WAV、OGG、M4A 等常见格式</span>
         </div>
         <div class="converter-toolbar">
-          <el-radio-group v-model="renameMode" class="rename-options" aria-label="输出文件命名方式" @change="updateOutputNames">
+          <el-radio-group v-model="renameMode" class="rename-options" aria-label="输出文件命名方式" :disabled="converting" @change="updateOutputNames">
             <el-radio v-for="mode in RENAME_MODES" :key="mode.id" :value="mode.id">{{ mode.label }}</el-radio>
           </el-radio-group>
           <label class="format-select">
             <span>输出格式</span>
-            <select v-model="outputFormat" aria-label="输出格式" @change="updateOutputNames">
-              <option value="auto">自动选择（当前可用：WAV（PCM））</option>
+            <select v-model="outputFormat" aria-label="输出格式" :disabled="converting" @change="updateOutputFormat">
+              <option value="auto">自动选择（WAV）</option>
               <option value="wav">WAV（PCM）</option>
-              <option value="mp3" disabled>MP3（当前无编码器）</option>
-              <option value="flac" disabled>FLAC（当前无编码器）</option>
+              <option value="mp3">MP3</option>
+              <option value="flac">FLAC（无损）</option>
             </select>
           </label>
           <div class="toolbar-actions">
@@ -229,7 +249,7 @@ onBeforeUnmount(() => {
             <el-button class="button button-quiet button-small" @click="clearFiles">清空列表</el-button>
           </div>
         </div>
-        <div class="format-note"><span aria-hidden="true">ⓘ</span><span><strong>输出格式：WAV（PCM）</strong>　支持可由当前浏览器解码的普通音频文件。带 DRM / 加密保护的文件（例如 NCM、KGM、MGG）无法在此工具中解密。</span></div>
+        <div class="format-note"><span aria-hidden="true">ⓘ</span><span><strong>输出格式：{{ outputFormat === "auto" ? "WAV（PCM）" : outputFormat.toUpperCase() }}</strong>　{{ outputFormat === "mp3" ? "MP3 使用有损压缩。" : outputFormat === "flac" ? "FLAC 使用无损压缩。" : "支持可由当前浏览器解码的普通音频文件。" }}带 DRM / 加密保护的文件（例如 NCM、KGM、MGG）无法在此工具中解密。</span></div>
         <div class="queue-head"><h3>转换列表</h3><span class="queue-count">{{ files.length }} / {{ MAX_FILES }} 个文件</span></div>
         <div class="table-shell">
           <table class="file-table">

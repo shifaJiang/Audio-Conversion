@@ -10,7 +10,6 @@
       </div>
       <nav class="footer-links" aria-label="页脚导航">
         <RouterLink to="/faq">常见问题</RouterLink>
-        <RouterLink to="/vip">会员方案</RouterLink>
         <RouterLink to="/about">关于我们</RouterLink>
         <RouterLink to="/convert/NcmToMp3.html">受保护格式说明</RouterLink>
       </nav>

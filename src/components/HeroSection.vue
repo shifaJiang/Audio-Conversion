@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import {ref, computed } from "vue";
 
 const props = defineProps<{ converterFormat?: string }>();
 const protectedFormats = ["NCM", "KGM", "KGMA", "MGG", "MFLAC", "KWM", "KGG"];
@@ -9,6 +9,7 @@ const protectedFormat = computed(() => displayFormat.value && protectedFormats.i
 function scrollToConverter() {
   document.querySelector("#converter")?.scrollIntoView({ behavior: "smooth" });
 }
+const wavedata = ref(20);
 </script>
 
 <template>
@@ -33,7 +34,7 @@ function scrollToConverter() {
           <div class="player-title">A little daydream</div>
           <div class="player-subtitle">AUDIO STUDIO · LOCAL PLAYER</div>
           <div class="album-art" aria-hidden="true">♫</div>
-          <div class="waveform" aria-hidden="true"><i v-for="index in 28" :key="index"></i></div>
+          <Waveform :wavedata="wavedata" aria-hidden="true" />
           <div class="player-controls"><span>◀</span><b>▶</b><span>▶|</span></div>
         </div>
       </div>

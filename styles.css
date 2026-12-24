@@ -106,12 +106,6 @@ button {
   color: var(--mint-dark);
 }
 
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
 .menu-toggle {
   display: none;
   border: 0;
@@ -161,13 +155,6 @@ button {
   box-shadow: none;
 }
 
-.button-small {
-  min-height: 38px;
-  padding: 0 15px;
-  border-radius: 10px;
-  font-size: 13px;
-}
-
 .button-outline {
   border: 1px solid #dfe8e8;
   color: var(--ink);
@@ -177,6 +164,13 @@ button {
 .button-outline:hover {
   border-color: var(--mint);
   background: white;
+}
+
+.button-small {
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: 10px;
+  font-size: 13px;
 }
 
 .hero {
@@ -371,20 +365,14 @@ button {
 
 .waveform i {
   width: 3px;
+  height: 25px;
   border-radius: 3px;
   background: #b7c8d8;
-}
-
-.waveform i:nth-child(3n+1) {
-  height: 10px;
-}
-
-.waveform i:nth-child(3n+2) {
-  height: 18px;
+  animation: bounce 1s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
 }
 
 .waveform i:nth-child(4n) {
-  height: 25px;
   background: #f09a9f;
 }
 
@@ -395,6 +383,18 @@ button {
   align-items: center;
   margin-top: 24px;
   color: #97a8b5;
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    height: 12px;
+  }
+
+  50% {
+    height: 40px;
+  }
 }
 
 .player-controls b {
@@ -889,151 +889,6 @@ button {
   line-height: 1.8;
 }
 
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
-  margin-top: 35px;
-}
-
-.plan-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 345px;
-}
-
-.plan-card.featured {
-  border: 1px solid #7ad7b9;
-  box-shadow: 0 18px 45px #48b99414;
-}
-
-.plan-tag {
-  position: absolute;
-  right: 15px;
-  top: 15px;
-  padding: 5px 9px;
-  border-radius: 999px;
-  color: #238a6d;
-  background: #e7f8f0;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.plan-card h3 {
-  margin: 2px 0 7px;
-  font-size: 17px;
-}
-
-.plan-price {
-  margin: 10px 0 17px;
-  font-size: 32px;
-  font-weight: 800;
-}
-
-.plan-price small {
-  color: #87949d;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.plan-card ul {
-  display: grid;
-  gap: 12px;
-  margin: 0 0 25px;
-  padding: 0;
-  list-style: none;
-  color: #607181;
-  font-size: 13px;
-}
-
-.plan-card li::before {
-  content: "✓";
-  margin-right: 8px;
-  color: #43b98e;
-  font-weight: 800;
-}
-
-.plan-card .button {
-  width: 100%;
-  margin-top: auto;
-}
-
-.demo-banner {
-  margin-top: 25px;
-  padding: 14px 17px;
-  border-radius: 12px;
-  color: #6f7e89;
-  background: #f4f7f8;
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.auth-card {
-  width: min(440px, 100%);
-  margin: 25px auto 0;
-  padding: 30px;
-  border: 1px solid #e8eeee;
-  border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 20px 60px #253c4a0d;
-}
-
-.auth-card h2 {
-  margin: 0 0 7px;
-  font-size: 24px;
-}
-
-.auth-card>p {
-  margin: 0 0 23px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.form-field {
-  display: grid;
-  gap: 7px;
-  margin-bottom: 15px;
-  color: #566777;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.form-field input {
-  width: 100%;
-  min-height: 46px;
-  padding: 0 13px;
-  border: 1px solid #dfe7ea;
-  border-radius: 10px;
-  outline: 0;
-  color: var(--ink);
-  background: #fff;
-}
-
-.form-field input:focus {
-  border-color: #58c4a0;
-  box-shadow: 0 0 0 3px #58c4a01a;
-}
-
-.auth-submit {
-  width: 100%;
-  min-height: 48px;
-  margin-top: 3px;
-}
-
-.auth-foot {
-  margin: 18px 0 0;
-  color: #84919c;
-  text-align: center;
-  font-size: 12px;
-}
-
-.auth-foot a {
-  color: #299d7a;
-  font-weight: 700;
-}
-
 .about-grid {
   display: grid;
   grid-template-columns: 1.15fr .85fr;
@@ -1256,11 +1111,6 @@ a.contact-item:focus-visible {
     gap: 16px;
   }
 
-  .nav-links .nav-actions {
-    padding-top: 8px;
-    border-top: 1px solid #edf1f2;
-  }
-
   .hero {
     min-height: auto;
     padding: 116px 0 48px;
@@ -1435,8 +1285,7 @@ a.contact-item:focus-visible {
   }
 
   .steps-grid,
-  .feature-grid,
-  .pricing-grid {
+  .feature-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1452,10 +1301,6 @@ a.contact-item:focus-visible {
 
   .page-main {
     padding: 108px 18px 60px;
-  }
-
-  .auth-card {
-    padding: 23px;
   }
 
   .footer-inner {
